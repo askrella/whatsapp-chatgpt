@@ -20,7 +20,13 @@ To use the bot, simply send a message with the `!gpt`/`!dalle`/`!sd`/`!config` c
 !sd A frog with a red hat is walking on a bridge.
 ```
 
-It is using huggingface's stable diffusion model for image rendering, you might change the model with `!config sd setModel <model>` command.
+To describe what the image should not contain, add `--no` followed by a negative prompt:
+
+```
+!sd A frog with a red hat is walking on a bridge --no blurry, watermark
+```
+
+It is using huggingface's stable diffusion model (`stabilityai/stable-diffusion-3-medium-diffusers` by default, through Hugging Face Inference Providers) for image rendering, you might change the model with `!config sd setModel <model>` command. The `HUGGINGFACE_API_TOKEN` needs the "Make calls to Inference Providers" permission.
 
 ### AI Config
 
@@ -46,5 +52,5 @@ Available values:
 	transcription enabled: true, false
 	transcription mode: local, speech-api, whisper-api, openai
 	tts enabled: true, false
-	sd setModel: runwayml/stable-diffusion-v1-5
+	sd setModel: stabilityai/stable-diffusion-3-medium-diffusers
 ```
